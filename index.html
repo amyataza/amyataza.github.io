@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Myataza | AI strategy and engineering</title>
+<meta name="description" content="Your business already uses AI. Can you show what it pays back? Ali Myataza connects business strategy with the technology that delivers it, from the boardroom to the codebase.">
+<link rel="canonical" href="https://amyataza.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amyataza.github.io/">
+<meta property="og:title" content="Ali Myataza | AI strategy and engineering">
+<meta property="og:description" content="Your business already uses AI. Can you show what it pays back?">
+<meta property="og:image" content="https://amyataza.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="We will know this worked if a metric moves from today's number to a target by a date.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EEF1F3">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  /* Paste your booking page here, e.g. "https://calendly.com/your-name/20min".
+     While it is empty, every booking button points to LinkedIn instead. */
+  window.SITE = {
+    bookingUrl: "",
+    linkedinUrl: "https://www.linkedin.com/in/ali-myataza/"
+  };
+</script>
+<style>
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-latin-standard-normal.woff2") format("woff2-variations");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #EEF1F3;
+  --paper-raised: #F7F9FA;
+  --ink: #14213D;
+  --pen: #2340D0;
+  --graphite: #566173;
+  --rule: #C8D0D8;
+  --proof: #0A7552;
+
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3125rem;
+  --step-2: 1.6875rem;
+  --step-3: clamp(1.875rem, 1.4rem + 1.8vw, 2.625rem);
+  --step-4: clamp(2.125rem, 1.5rem + 3vw, 3.5rem);
+  --step-5: clamp(2.25rem, 1.2rem + 4.6vw, 5rem);
+
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --measure: 38rem;
+  --max: 75rem;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  font-feature-settings: "kern", "liga";
+  font-variant-numeric: proportional-nums;
+  text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--pen); }
+:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; border-radius: 2px; }
+p { margin: 0 0 1em; }
+h1, h2, h3 { margin: 0; font-weight: 500; }
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem;
+  background: var(--ink); color: #fff; padding: 0.6rem 1rem; z-index: 20;
+}
+.skip:focus { top: 1rem; }
+
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* Header */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(238, 241, 243, 0.92);
+  backdrop-filter: saturate(140%) blur(8px);
+  -webkit-backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.top.is-scrolled { border-bottom-color: var(--rule); }
+.top-inner { display: flex; align-items: center; gap: 2rem; min-height: 4.25rem; }
+.wordmark { text-decoration: none; display: flex; align-items: baseline; gap: 0.75rem; margin-right: auto; }
+.wordmark-name { font-family: var(--serif); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.01em; }
+.wordmark-role { font-size: var(--step--1); color: var(--graphite); }
+.nav { display: flex; gap: 1.75rem; font-size: 0.9375rem; }
+.nav a { text-decoration: none; color: var(--graphite); }
+.nav a:hover { color: var(--ink); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 2.875rem; padding: 0.625rem 1.25rem;
+  font: 600 0.9375rem/1.2 var(--sans);
+  border-radius: 999px; text-decoration: none;
+  border: 1.5px solid var(--ink);
+  cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.btn-solid { background: var(--ink); color: #fff; }
+.btn-solid:hover { background: var(--pen); border-color: var(--pen); color: #fff; }
+.btn-line { background: transparent; color: var(--ink); }
+.btn-line:hover { border-color: var(--pen); color: var(--pen); }
+.btn-small { min-height: 2.5rem; padding: 0.5rem 1rem; font-size: 0.875rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+
+/* Hero */
+.hero { padding-top: clamp(2.5rem, 7vh, 5rem); padding-bottom: clamp(4rem, 10vh, 7rem); }
+.hero-title {
+  font-family: var(--serif); font-size: var(--step-3); line-height: 1.15;
+  letter-spacing: -0.015em; max-width: 30ch; color: var(--ink);
+}
+.hero-title span { display: block; }
+.sentence-figure { margin: clamp(2rem, 5vh, 3.5rem) 0 0; }
+.sentence {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(2.125rem, 1.1rem + 3.9vw, 4.375rem); line-height: 1.62; letter-spacing: -0.02em;
+  margin: 0; max-width: 17.5em;
+  font-variation-settings: "opsz" 72;
+}
+.slot { position: relative; display: inline-block; white-space: normal; line-height: 1.1; }
+.fill {
+  display: inline-block;
+  font-family: var(--sans); font-size: 0.82em; font-weight: 520; letter-spacing: -0.02em;
+  color: var(--pen);
+  padding: 0 0.08em;
+  min-width: 2.5ch;
+  border-bottom: 0.06em dotted var(--graphite);
+  line-height: 1.12;
+  outline: none;
+  caret-color: var(--pen);
+  cursor: text;
+  clip-path: inset(0 0 -0.3em 0);
+}
+.fill:hover { border-bottom-style: solid; border-bottom-color: var(--pen); }
+.fill:focus-visible { border-bottom: 0.06em solid var(--pen); background: rgba(35, 64, 208, 0.07); outline: none; }
+.hint {
+  position: absolute; left: 0.1em; top: 100%;
+  font: 500 clamp(0.6875rem, 0.6rem + 0.3vw, 0.8125rem)/1 var(--sans);
+  letter-spacing: 0; color: var(--graphite);
+  margin-top: 0.3em; white-space: nowrap; pointer-events: none;
+}
+.sentence-caption {
+  display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; align-items: center; justify-content: space-between;
+  margin-top: 2.25rem; padding-top: 1rem; border-top: 1px solid var(--rule);
+  font-size: 0.9375rem; color: var(--graphite); max-width: 54rem;
+}
+.sentence-caption p { margin: 0; max-width: 34rem; }
+.tool-buttons { display: flex; gap: 0.5rem; }
+.tool-btn {
+  font: 500 0.875rem/1 var(--sans); color: var(--ink);
+  background: transparent; border: 1px solid var(--rule); border-radius: 999px;
+  padding: 0.55rem 0.9rem; cursor: pointer;
+}
+.tool-btn:hover { border-color: var(--ink); }
+.hero-intro {
+  display: grid; grid-template-columns: minmax(0, 34rem) auto; gap: 2rem 4rem; align-items: end;
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+}
+.hero-intro p { font-size: var(--step-1); line-height: 1.5; margin: 0; }
+
+/* Ink-in animation for the blanks */
+.fill.is-writing { animation: ink-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.fill.is-erasing { animation: ink-out 0.25s ease-in both; }
+@keyframes ink-in {
+  from { clip-path: inset(0 100% -0.3em 0); }
+  to { clip-path: inset(0 0 -0.3em 0); }
+}
+@keyframes ink-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Sections */
+.section { padding: clamp(4.5rem, 12vh, 8rem) 0; border-top: 1px solid var(--rule); }
+.section-head { font-family: var(--serif); font-size: var(--step-4); line-height: 1.08; letter-spacing: -0.02em; max-width: 18ch; }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem 5rem; align-items: start; }
+.lede { font-family: var(--serif); font-size: var(--step-2); line-height: 1.45; letter-spacing: -0.005em; font-variation-settings: "opsz" 24; }
+.prose { max-width: var(--measure); }
+.prose p { margin-bottom: 1.1em; }
+.num { font-variant-numeric: lining-nums proportional-nums; font-weight: 600; white-space: nowrap; }
+sup { font: 600 0.55em/0 var(--sans); vertical-align: super; margin-left: 0.1em; }
+sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
+.aside-line { font-size: var(--step-1); line-height: 1.5; margin-top: 2rem; max-width: var(--measure); }
+
+/* Approach */
+.steps {
+  list-style: none; margin: 3.5rem 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem;
+  counter-reset: step;
+}
+.step { counter-increment: step; position: relative; padding-top: 3.25rem; }
+.step::before {
+  content: counter(step);
+  position: absolute; top: 0; left: 0;
+  width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  display: grid; place-items: center;
+  font: 600 0.9375rem/1 var(--sans);
+  background: var(--paper); border: 1.5px solid var(--ink); color: var(--ink);
+  z-index: 1;
+}
+.step::after {
+  content: ""; position: absolute; top: 1.125rem; left: 2.25rem; right: -2rem;
+  border-top: 1.5px solid var(--ink);
+}
+.step:last-child::after { display: none; }
+.step h3 { font-family: var(--serif); font-size: var(--step-2); line-height: 1.2; margin-bottom: 0.6rem; }
+.step p { margin: 0; color: var(--ink); }
+.steps-note { margin-top: 2.5rem; color: var(--graphite); max-width: var(--measure); }
+
+.notyet { margin-top: clamp(4rem, 10vh, 6rem); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem 5rem; }
+.notyet h3 { font-family: var(--serif); font-size: var(--step-3); line-height: 1.12; letter-spacing: -0.015em; }
+.notyet-intro { margin-top: 1rem; color: var(--graphite); max-width: 26rem; }
+.park { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.park th { text-align: left; font: 600 0.875rem/1.3 var(--sans); color: var(--graphite); padding: 0 1rem 0.75rem 0; border-bottom: 1.5px solid var(--ink); }
+.park td { vertical-align: top; padding: 1rem 1.5rem 1rem 0; border-bottom: 1px solid var(--rule); line-height: 1.5; }
+.park td:first-child { width: 55%; }
+.park td:last-child { color: var(--pen); padding-right: 0; }
+.more-link { margin-top: 2.5rem; }
+
+/* Track record */
+.timeline { list-style: none; margin: 4rem 0 0; padding: 0; }
+.tl-item {
+  display: grid; grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 3rem;
+  padding: 2rem 0; border-top: 1px solid var(--rule);
+}
+.tl-item:last-child { border-bottom: 1px solid var(--rule); }
+.tl-when { font-size: 0.9375rem; color: var(--graphite); font-variant-numeric: tabular-nums; padding-top: 0.35rem; }
+.tl-org { font-family: var(--serif); font-size: var(--step-2); line-height: 1.2; }
+.tl-role { font-size: 0.9375rem; color: var(--graphite); margin: 0.35rem 0 0.75rem; }
+.tl-what { margin: 0; }
+.tl-lesson { font-family: var(--serif); font-size: var(--step-1); line-height: 1.4; margin: 0; padding-top: 0.25rem; font-variation-settings: "opsz" 20; }
+
+.creds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 3rem; margin-top: 4.5rem; }
+.creds h3 { font: 600 0.9375rem/1.3 var(--sans); color: var(--graphite); margin-bottom: 1rem; }
+.creds ul { list-style: none; margin: 0; padding: 0; }
+.creds li { padding: 0.7rem 0; border-top: 1px solid var(--rule); line-height: 1.45; }
+.creds li span { display: block; font-size: 0.875rem; color: var(--graphite); }
+.thesis { font-family: var(--serif); font-size: 1.125rem; line-height: 1.45; }
+
+/* Running */
+.run-sentence { font-family: var(--serif); font-size: var(--step-3); line-height: 1.75; letter-spacing: -0.015em; max-width: 26em; margin: 3rem 0 0; }
+.run-sentence .fill { cursor: default; clip-path: none; }
+.run-sentence .fill:hover { border-bottom-style: dotted; border-bottom-color: var(--graphite); }
+.verdict {
+  display: flex; gap: 0.9rem; align-items: flex-start;
+  margin-top: 2.25rem; font-size: var(--step-1); line-height: 1.45; max-width: 40rem;
+}
+.verdict svg { flex: none; width: 2rem; height: 2rem; margin-top: 0.05rem; }
+.verdict strong { color: var(--proof); font-weight: 650; }
+.run-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem 5rem; margin-top: 4rem; align-items: end; }
+.chart-title { font: 600 0.9375rem/1.3 var(--sans); margin: 0 0 1.25rem; }
+.chart-wrap { position: relative; }
+.chart svg { width: 100%; height: auto; overflow: visible; }
+.chart .bar { fill: var(--pen); }
+.chart .bar-hit { fill: transparent; cursor: default; }
+.chart .bar-hit:focus { outline: none; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .base { stroke: var(--ink); stroke-width: 1.5; }
+.chart text { font-family: var(--sans); fill: var(--graphite); font-size: 13px; }
+.chart .val { fill: var(--ink); font-weight: 600; }
+.chart .is-active .bar { fill: var(--ink); }
+.tip {
+  position: absolute; pointer-events: none; opacity: 0; transform: translate(-50%, -100%);
+  background: var(--ink); color: #fff; font-size: 0.8125rem; line-height: 1.35;
+  padding: 0.45rem 0.65rem; border-radius: 6px; white-space: nowrap; transition: opacity 0.12s;
+}
+.tip.is-on { opacity: 1; }
+.chart-note { font-size: 0.875rem; color: var(--graphite); margin-top: 1rem; }
+.run-prose p { font-size: var(--step-1); line-height: 1.5; }
+
+/* Talk */
+.talk { padding: clamp(5rem, 14vh, 9rem) 0; border-top: 1px solid var(--rule); }
+.talk-title { font-family: var(--serif); font-size: var(--step-5); line-height: 1.02; letter-spacing: -0.025em; max-width: 12ch; }
+.talk-body { display: grid; grid-template-columns: minmax(0, 34rem) auto; gap: 2rem 4rem; align-items: end; margin-top: 2.5rem; }
+.talk-body p { font-size: var(--step-1); line-height: 1.5; margin: 0; }
+
+/* Footer */
+.foot { border-top: 1px solid var(--rule); padding: 3rem 0 4rem; font-size: 0.875rem; color: var(--graphite); }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem 4rem; }
+.sources { margin: 0; padding: 0; list-style: none; counter-reset: src; }
+.sources li { counter-increment: src; position: relative; padding-left: 1.5rem; margin-bottom: 0.5rem; }
+.sources li::before { content: counter(src) "."; position: absolute; left: 0; color: var(--ink); }
+.sources li:target { color: var(--ink); }
+.foot p { margin: 0 0 0.5rem; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .nav { display: none; }
+  .split, .notyet, .run-grid, .hero-intro, .talk-body { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3rem; }
+  .step:nth-child(2)::after { display: none; }
+  .tl-item { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .tl-lesson { padding-top: 0.5rem; }
+  .creds { grid-template-columns: minmax(0, 1fr); }
+  .foot-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .hint { display: none; }
+  .sentence { line-height: 1.45; }
+  .hero-title span { display: inline; }
+}
+@media (max-width: 560px) {
+  .wordmark-role { display: none; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .step::after { display: none; }
+  .park, .park tbody, .park tr, .park td { display: block; width: 100%; }
+  .park thead { display: none; }
+  .park tr { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+  .park td { border: 0; padding: 0; }
+  .park td:first-child { width: 100%; margin-bottom: 0.5rem; }
+  .park td:first-child::before { content: "Park it if: "; font-weight: 600; }
+  .park td:last-child::before { content: "Move it off when: "; font-weight: 600; color: var(--ink); }
+  .sentence-caption { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fill.is-writing, .fill.is-erasing { animation: none; }
+}
+@media print {
+  .top, .tool-buttons, .actions { display: none; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top-bar">
+  <div class="wrap top-inner">
+    <a class="wordmark" href="#main" aria-label="Ali Myataza, back to top">
+      <span class="wordmark-name">Ali Myataza</span>
+      <span class="wordmark-role">AI strategy and engineering</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#approach">Approach</a>
+      <a href="#record">Track record</a>
+      <a href="#running">Running</a>
+    </nav>
+    <a class="btn btn-solid btn-small js-book" data-label-book="Book 20 minutes" data-label-fallback="Ask for 20 minutes" href="https://www.linkedin.com/in/ali-myataza/" rel="noopener">Ask for 20 minutes</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <h1 class="hero-title" id="hero-title"><span>Your business already uses AI.</span> <span>Can you show what it pays back?</span></h1>
+
+      <figure class="sentence-figure">
+        <p class="sentence" id="sentence">We will know this worked if <span class="slot"><span class="fill" data-field="metric" contenteditable="true" role="textbox" aria-label="Metric" spellcheck="false">invoice turnaround</span><span class="hint" aria-hidden="true">metric</span></span> moves from <span class="slot"><span class="fill" data-field="today" contenteditable="true" role="textbox" aria-label="Today's number" spellcheck="false">3 days</span><span class="hint" aria-hidden="true">today</span></span> to <span class="slot"><span class="fill" data-field="target" contenteditable="true" role="textbox" aria-label="Target" spellcheck="false">4 hours</span><span class="hint" aria-hidden="true">target</span></span> by <span class="slot"><span class="fill" data-field="date" contenteditable="true" role="textbox" aria-label="Date" spellcheck="false">30 June</span><span class="hint" aria-hidden="true">date</span></span>.</p>
+        <figcaption class="sentence-caption">
+          <p>Write this sentence before you buy any AI tool. The figures shown are hypothetical. Click a blank to write your own.</p>
+          <span class="tool-buttons">
+            <button type="button" class="tool-btn" id="copy-btn">Copy sentence</button>
+            <button type="button" class="tool-btn" id="pause-btn" aria-pressed="false">Pause examples</button>
+          </span>
+        </figcaption>
+      </figure>
+
+      <div class="hero-intro">
+        <p>I’m Ali Myataza. I connect business strategy with the technology that delivers it, so a good AI idea makes it from the boardroom to the codebase and comes back with a number.</p>
+        <div class="actions">
+          <a class="btn btn-solid js-book" data-label-book="Book 20 minutes" data-label-fallback="Ask for 20 minutes on LinkedIn" href="https://www.linkedin.com/in/ali-myataza/" rel="noopener">Ask for 20 minutes on LinkedIn</a>
+          <a class="btn btn-line" href="#approach">See how I work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gap" aria-labelledby="gap-title">
+    <div class="wrap split">
+      <h2 class="section-head" id="gap-title">Using AI is the easy part now.</h2>
+      <div class="prose">
+        <p class="lede">In PwC’s 2026 survey of <span class="num">4,454</span> chief executives, <span class="num">56%</span> had seen neither more revenue nor lower costs from AI.<sup><a href="#source-1" aria-label="Source 1">1</a></sup> In South Africa, <span class="num">93%</span> of large organisations use AI, and <span class="num">73%</span> have no tools to check whether it delivers value.<sup><a href="#source-2" aria-label="Source 2">2</a></sup></p>
+        <p>Smaller firms are in the same place. <span class="num">52%</span> of South African small businesses use AI daily or weekly, and <span class="num">56%</span> want help working out how it applies to their own operations.<sup><a href="#source-3" aria-label="Source 3">3</a></sup></p>
+        <p class="aside-line">If nobody can say what an AI tool changed, it stays a cost line until the next budget review. Closing that gap, between using AI and proving it pays, is the work I care about.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="approach" aria-labelledby="approach-title">
+    <div class="wrap">
+      <div class="split">
+        <h2 class="section-head" id="approach-title">Start with the problem. Choose the tool last.</h2>
+        <p class="lede prose">Four questions, asked in this order. When the tool comes first, it shapes every answer after it. When the problem comes first, it shapes the tool.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <h3>Opportunity</h3>
+          <p>Which task costs the most time or money today?</p>
+        </li>
+        <li class="step">
+          <h3>Business case</h3>
+          <p>What number should move, by how much, and by when?</p>
+        </li>
+        <li class="step">
+          <h3>Governance</h3>
+          <p>What data is off limits, and who checks the output before it matters?</p>
+        </li>
+        <li class="step">
+          <h3>Adoption</h3>
+          <p>Who will use it, and what will they stop doing?</p>
+        </li>
+      </ol>
+
+      <div class="notyet">
+        <div>
+          <h3>Keep a “not yet” list next to the “do now” list.</h3>
+          <p class="notyet-intro">Park an AI idea when any of these is true, and write down what would move it off. A parked idea with a clear condition is easier to come back to than one that was quietly dropped.</p>
+        </div>
+        <table class="park">
+          <caption class="sr-only">When to park an AI idea, and what would move it off the list</caption>
+          <thead>
+            <tr><th scope="col">Park it if</th><th scope="col">Move it off when</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>The information it needs is scattered, out of date or only in someone’s head.</td><td>The information sits in one place and is kept current.</td></tr>
+            <tr><td>The steps change every time, and nobody has agreed what good looks like.</td><td>The steps are agreed and written down.</td></tr>
+            <tr><td>Nobody has the time or knowledge to check the output before it reaches a customer.</td><td>A named person has the time and know-how to check it.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="more-link"><a href="https://www.linkedin.com/in/ali-myataza/recent-activity/all/" rel="noopener">Read my weekly notes on AI strategy on LinkedIn</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="record" aria-labelledby="record-title">
+    <div class="wrap">
+      <div class="split">
+        <h2 class="section-head" id="record-title">From the boardroom to the codebase.</h2>
+        <div class="prose">
+          <p class="lede">Five years of building software where mistakes are expensive: at a border, in a warehouse and on a trading floor. Then an MBA on how AI creates competitive advantage.</p>
+          <p>So I can talk return on investment with executives and architecture with engineers, and keep both conversations honest.</p>
+        </div>
+      </div>
+
+      <ol class="timeline" aria-label="Career">
+        <li class="tl-item">
+          <p class="tl-when">2024 to now</p>
+          <div>
+            <h3 class="tl-org">Absa Group</h3>
+            <p class="tl-role">Specialist Product Engineer, Corporate and Investment Banking</p>
+            <p class="tl-what">Global Markets technology for a pan-African bank: pricing, risk and profit-and-loss systems, where a wrong number has a cost.</p>
+          </div>
+          <p class="tl-lesson">In a regulated business, an AI idea is only as good as its controls.</p>
+        </li>
+        <li class="tl-item">
+          <p class="tl-when">2022 to 2023</p>
+          <div>
+            <h3 class="tl-org">Takealot</h3>
+            <p class="tl-role">Software Engineer, Stock Management</p>
+            <p class="tl-what">Event-driven systems that keep stock counts right in real time for South Africa’s leading online retailer.</p>
+          </div>
+          <p class="tl-lesson">At scale, a vague requirement turns into thousands of wrong numbers.</p>
+        </li>
+        <li class="tl-item">
+          <p class="tl-when">2020 to 2022</p>
+          <div>
+            <h3 class="tl-org">Interfront</h3>
+            <p class="tl-role">Backend developer, after a bursary from 2016</p>
+            <p class="tl-what">Customs software for the South African Revenue Service: systems that help imports and exports clear the border.</p>
+          </div>
+          <p class="tl-lesson">Compliance is a design requirement, not a review at the end.</p>
+        </li>
+        <li class="tl-item">
+          <p class="tl-when">2016</p>
+          <div>
+            <h3 class="tl-org">Numeric</h3>
+            <p class="tl-role">Mathematics tutor</p>
+            <p class="tl-what">After-school maths classes for 26 learners.</p>
+          </div>
+          <p class="tl-lesson">Adoption is teaching. People change how they work once they see why.</p>
+        </li>
+      </ol>
+
+      <div class="creds">
+        <div>
+          <h3>Study</h3>
+          <ul>
+            <li>Master of Business Administration<span>Regenesys Business School, 2026</span></li>
+            <li>BSc Honours in Computer Science<span>University of the Western Cape, 2021</span></li>
+            <li>BSc in Computer Science<span>University of the Western Cape, 2019</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>MBA dissertation</h3>
+          <p class="thesis">Strategic Adoption of Artificial Intelligence for Sustainable Competitive Advantage in Global Capital Markets</p>
+        </div>
+        <div>
+          <h3>Certifications</h3>
+          <ul>
+            <li>AWS Certified Machine Learning Engineer, Associate<span>Amazon Web Services, 2025</span></li>
+            <li>AWS Certified Solutions Architect<span>Amazon Web Services</span></li>
+            <li>AI for Finance Specialization<span>Corporate Finance Institute, 2025</span></li>
+            <li>AI Product Management<span>O’Reilly, 2025</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="steps-note">I build with Python, FastAPI, Java, Spring Boot, Angular, Kafka, Docker, Kubernetes and AWS.</p>
+    </div>
+  </section>
+
+  <section class="section" id="running" aria-labelledby="running-title">
+    <div class="wrap">
+      <h2 class="section-head" id="running-title">The same sentence works off the clock.</h2>
+
+      <p class="run-sentence">We will know this worked if <span class="slot"><span class="fill">my longest run</span></span> moves from <span class="slot"><span class="fill">2.1&nbsp;km</span></span> to <span class="slot"><span class="fill">42.2&nbsp;km</span></span> by <span class="slot"><span class="fill">24 October 2026</span></span>.</p>
+
+      <p class="verdict">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="#0A7552" stroke-width="2"/><path d="M9.5 16.5l4.5 4.5 8.5-9.5" fill="none" stroke="#0A7552" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><strong>It did.</strong> I ran my first marathon, 42.37&nbsp;km, on 24 October 2026: 166 days after a 2.1&nbsp;km first run.</span>
+      </p>
+
+      <div class="run-grid">
+        <figure class="chart" style="margin:0">
+          <figcaption class="chart-title" id="chart-title">Kilometres run per month, May to November 2026</figcaption>
+          <div class="chart-wrap" id="chart-wrap">
+            <svg id="run-chart" viewBox="0 0 640 300" role="group" aria-labelledby="chart-title chart-desc">
+              <desc id="chart-desc">Monthly running distance rose from 12.5 km in May to a peak of 120.1 km in October, the month of the marathon.</desc>
+            </svg>
+            <div class="tip" id="chart-tip" role="status" aria-live="polite"></div>
+          </div>
+          <table class="sr-only">
+            <caption>Kilometres run per month, 2026</caption>
+            <thead><tr><th scope="col">Month</th><th scope="col">Kilometres</th><th scope="col">Runs</th></tr></thead>
+            <tbody>
+              <tr><td>May</td><td>12.5</td><td>5</td></tr>
+              <tr><td>June</td><td>36.4</td><td>5</td></tr>
+              <tr><td>July</td><td>88.7</td><td>10</td></tr>
+              <tr><td>August</td><td>99.7</td><td>8</td></tr>
+              <tr><td>September</td><td>118.0</td><td>11</td></tr>
+              <tr><td>October</td><td>120.1</td><td>7</td></tr>
+              <tr><td>November</td><td>112.7</td><td>11</td></tr>
+            </tbody>
+          </table>
+          <p class="chart-note">From Strava, 11 May to 30 November 2026.</p>
+        </figure>
+
+        <div class="run-prose">
+          <p>Behind the finish were <span class="num">603&nbsp;km</span> across <span class="num">59</span> runs, <span class="num">9,600&nbsp;m</span> of climbing, and <span class="num">35</span> runs that started before 7am.</p>
+          <p>The plan took an evening. The work was turning up, week after week, and checking the number.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="talk" id="talk" aria-labelledby="talk-title">
+    <div class="wrap">
+      <h2 class="talk-title" id="talk-title">Weighing an AI idea?</h2>
+      <div class="talk-body">
+        <p>Bring it to a 20-minute conversation. We’ll write its sentence together: the metric, today’s number, the target and the date. If it isn’t ready, you’ll know what belongs on its “not yet” list.</p>
+        <div class="actions">
+          <a class="btn btn-solid js-book" data-label-book="Book 20 minutes" data-label-fallback="Ask for 20 minutes on LinkedIn" href="https://www.linkedin.com/in/ali-myataza/" rel="noopener">Ask for 20 minutes on LinkedIn</a>
+          <a class="btn btn-line js-email" href="#talk" hidden>Email me</a>
+          <noscript><span>Email: alimyataza at gmail dot com</span></noscript>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p>Ali Myataza, Johannesburg.</p>
+      <p>The views here are my own.</p>
+      <p><a href="https://www.linkedin.com/in/ali-myataza/" rel="noopener">LinkedIn</a></p>
+    </div>
+    <div>
+      <p>Sources</p>
+      <ol class="sources">
+        <li id="source-1">PwC, <a href="https://www.pwc.com/gx/en/ceo-agenda/ceosurvey/" rel="noopener">29th Global CEO Survey</a>, January 2026.</li>
+        <li id="source-2">World Wide Worx with Altron Digital Business, SA AI Index 2026, reported by <a href="https://techcentral.co.za/sa-ai-index-2026-firms-ai-value/288407/" rel="noopener">TechCentral</a>, November 2026. Survey of 100 decision-makers at organisations with more than 200 employees.</li>
+        <li id="source-3">Xero, 2026 report on South African small businesses, reported by <a href="https://www.bizcommunity.com/article/ai-adoption-is-rising-among-south-african-smes-but-so-is-confusion-419869a" rel="noopener">Bizcommunity</a>.</li>
+      </ol>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var SITE = window.SITE || {};
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Booking buttons: use the booking page when one is set, LinkedIn otherwise */
+  document.querySelectorAll(".js-book").forEach(function (a) {
+    if (SITE.bookingUrl) {
+      a.href = SITE.bookingUrl;
+      a.textContent = a.getAttribute("data-label-book");
+    } else {
+      a.href = SITE.linkedinUrl;
+      a.textContent = a.getAttribute("data-label-fallback");
+    }
+    a.target = "_blank";
+  });
+
+  /* Email link, assembled here to keep it away from address scrapers */
+  var mail = ["alimyataza", "gmail.com"].join("@");
+  document.querySelectorAll(".js-email").forEach(function (a) {
+    a.href = "mailto:" + mail + "?subject=" + encodeURIComponent("An AI idea I'm weighing");
+    a.hidden = false;
+  });
+
+  /* Header border once the page scrolls */
+  var bar = document.getElementById("top-bar");
+  var onScroll = function () { bar.classList.toggle("is-scrolled", window.scrollY > 8); };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* The sentence */
+  var examples = [
+    { metric: "invoice turnaround", today: "3 days", target: "4 hours", date: "30 June" },
+    { metric: "first-reply time", today: "26 hours", target: "2 hours", date: "30 September" },
+    { metric: "quotes sent per week", today: "40", target: "65", date: "1 September" },
+    { metric: "month-end close", today: "9 days", target: "5 days", date: "31 March" }
+  ];
+  var fields = Array.prototype.slice.call(document.querySelectorAll("#sentence .fill"));
+  var pauseBtn = document.getElementById("pause-btn");
+  var copyBtn = document.getElementById("copy-btn");
+  var index = 0, timer = null, paused = reduceMotion, edited = false;
+
+  function write(ex, animate) {
+    fields.forEach(function (el, i) {
+      var key = el.getAttribute("data-field");
+      if (!animate) { el.textContent = ex[key]; return; }
+      el.classList.remove("is-writing");
+      el.classList.add("is-erasing");
+      setTimeout(function () {
+        el.textContent = ex[key];
+        el.classList.remove("is-erasing");
+        void el.offsetWidth;
+        el.classList.add("is-writing");
+        el.style.animationDelay = (i * 0.18) + "s";
+      }, 260);
+    });
+  }
+  function next() {
+    index = (index + 1) % examples.length;
+    write(examples[index], true);
+  }
+  function start() { stop(); timer = setInterval(next, 4800); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function setPaused(p, label) {
+    paused = p;
+    pauseBtn.setAttribute("aria-pressed", String(p));
+    pauseBtn.textContent = label || (p ? "Play examples" : "Pause examples");
+    if (p) { stop(); } else { start(); }
+  }
+
+  if (reduceMotion) {
+    setPaused(true);
+  } else {
+    fields.forEach(function (el, i) {
+      el.style.animationDelay = (0.35 + i * 0.22) + "s";
+      el.classList.add("is-writing");
+    });
+    start();
+  }
+
+  pauseBtn.addEventListener("click", function () {
+    if (edited) {
+      edited = false;
+      index = 0;
+      write(examples[0], !reduceMotion);
+      setPaused(reduceMotion);
+      return;
+    }
+    setPaused(!paused);
+  });
+
+  fields.forEach(function (el) {
+    el.addEventListener("focus", function () {
+      if (!edited) { setPaused(true); }
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    });
+    el.addEventListener("input", function () {
+      edited = true;
+      pauseBtn.textContent = "Restore examples";
+      pauseBtn.setAttribute("aria-pressed", "true");
+    });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); el.blur(); }
+    });
+    el.addEventListener("paste", function (e) {
+      e.preventDefault();
+      var text = (e.clipboardData || window.clipboardData).getData("text").replace(/\s+/g, " ").trim();
+      document.execCommand("insertText", false, text);
+    });
+    el.addEventListener("blur", function () {
+      if (!el.textContent.trim()) { el.textContent = "..."; }
+    });
+  });
+
+  copyBtn.addEventListener("click", function () {
+    var v = {};
+    fields.forEach(function (el) { v[el.getAttribute("data-field")] = el.textContent.trim(); });
+    var text = "We will know this worked if " + v.metric + " moves from " + v.today + " to " + v.target + " by " + v.date + ".";
+    var done = function () {
+      copyBtn.textContent = "Copied";
+      setTimeout(function () { copyBtn.textContent = "Copy sentence"; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { copyBtn.textContent = "Copy failed. Select the sentence instead."; });
+    } else {
+      copyBtn.textContent = "Select the sentence to copy it";
+    }
+  });
+
+  /* Running chart */
+  var data = [
+    { m: "May", full: "May", km: 12.5, runs: 5 },
+    { m: "Jun", full: "June", km: 36.4, runs: 5 },
+    { m: "Jul", full: "July", km: 88.7, runs: 10 },
+    { m: "Aug", full: "August", km: 99.7, runs: 8 },
+    { m: "Sep", full: "September", km: 118.0, runs: 11 },
+    { m: "Oct", full: "October", km: 120.1, runs: 7, note: "Marathon month" },
+    { m: "Nov", full: "November", km: 112.7, runs: 11 }
+  ];
+  var svg = document.getElementById("run-chart");
+  var tip = document.getElementById("chart-tip");
+  var NS = "http://www.w3.org/2000/svg";
+  function el(name, attrs, text) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) { n.setAttribute(k, attrs[k]); }
+    if (text != null) { n.textContent = text; }
+    return n;
+  }
+  function render() {
+    var W = Math.max(300, Math.min(640, Math.round(svg.parentNode.getBoundingClientRect().width) || 640));
+    var H = W < 480 ? 240 : 300;
+    var padL = 32, padR = 4, padT = 28, padB = 34;
+    var max = 140, plotW = W - padL - padR, plotH = H - padT - padB;
+    var slot = plotW / data.length, barW = Math.min(46, slot - 12);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    Array.prototype.slice.call(svg.childNodes).forEach(function (n) { if (n.nodeName !== "desc") { svg.removeChild(n); } });
+    [40, 80, 120].forEach(function (v) {
+      var y = padT + plotH - (v / max) * plotH;
+      svg.appendChild(el("line", { class: "grid", x1: padL, x2: W - padR, y1: y, y2: y }));
+      svg.appendChild(el("text", { x: padL - 8, y: y + 4, "text-anchor": "end" }, v));
+    });
+    data.forEach(function (d, i) {
+      var h = (d.km / max) * plotH;
+      var x = padL + i * slot + (slot - barW) / 2;
+      var y = padT + plotH - h;
+      var r = 4;
+      var g = el("g", { class: "bar-g", tabindex: "0", role: "img", "aria-label": d.full + " 2026: " + d.km.toFixed(1) + " km over " + d.runs + " runs" + (d.note ? ". " + d.note : "") });
+      var path = "M" + x + "," + (padT + plotH) + " V" + (y + r) + " Q" + x + "," + y + " " + (x + r) + "," + y +
+        " H" + (x + barW - r) + " Q" + (x + barW) + "," + y + " " + (x + barW) + "," + (y + r) + " V" + (padT + plotH) + " Z";
+      g.appendChild(el("path", { class: "bar", d: path }));
+      g.appendChild(el("rect", { class: "bar-hit", x: padL + i * slot, y: padT, width: slot, height: plotH }));
+      svg.appendChild(g);
+      svg.appendChild(el("text", { x: x + barW / 2, y: H - 10, "text-anchor": "middle" }, d.m));
+      if (i === 0 || d.note) {
+        svg.appendChild(el("text", { class: "val", x: x + barW / 2, y: y - 8, "text-anchor": "middle" }, d.km.toFixed(1) + " km"));
+      }
+      function show() {
+        g.classList.add("is-active");
+        tip.textContent = d.full + ": " + d.km.toFixed(1) + " km, " + d.runs + " runs" + (d.note ? " (" + d.note.toLowerCase() + ")" : "");
+        var box = svg.getBoundingClientRect(), scale = box.width / W;
+        var left = Math.max(70, Math.min(box.width - 70, (x + barW / 2) * scale));
+        tip.style.left = left + "px";
+        tip.style.top = ((y - 14) * scale) + "px";
+        tip.classList.add("is-on");
+      }
+      function hide() { g.classList.remove("is-active"); tip.classList.remove("is-on"); }
+      g.addEventListener("mouseenter", show);
+      g.addEventListener("mouseleave", hide);
+      g.addEventListener("focus", show);
+      g.addEventListener("blur", hide);
+    });
+    svg.appendChild(el("line", { class: "base", x1: padL, x2: W - padR, y1: padT + plotH, y2: padT + plotH }));
+  }
+  render();
+  var lastW = window.innerWidth, rt = null;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === lastW) { return; }
+    lastW = window.innerWidth;
+    clearTimeout(rt); rt = setTimeout(render, 150);
+  });
+})();
+</script>
+</body>
+</html>
