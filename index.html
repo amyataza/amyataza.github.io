@@ -313,6 +313,13 @@ sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
 .talk-title { font-family: var(--serif); font-size: var(--step-5); line-height: 1.02; letter-spacing: -0.025em; max-width: 12ch; }
 .talk-body { display: grid; grid-template-columns: minmax(0, 34rem) auto; gap: 2rem 4rem; align-items: end; margin-top: 2.5rem; }
 .talk-body p { font-size: var(--step-1); line-height: 1.5; margin: 0; }
+.talk-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+.talk-body .email-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; font-size: 0.9375rem; color: var(--graphite); }
+.email-line a { color: var(--ink); font-weight: 600; }
+[hidden] { display: none !important; }
+.run-prose .run-link { font-size: var(--step-0); margin-top: 1.5rem; }
+.run-link a { color: var(--pen); font-weight: 600; }
+.foot-links { display: flex; gap: 1.25rem; }
 
 /* Footer */
 .foot { border-top: 1px solid var(--rule); padding: 3rem 0 4rem; font-size: 0.875rem; color: var(--graphite); }
@@ -638,6 +645,7 @@ sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
         <div class="run-prose">
           <p>Getting there took <span class="num">45</span> training runs and <span class="num">433&nbsp;km</span>, with <span class="num">7,196&nbsp;m</span> of climbing. <span class="num">24</span> of those runs started before 7am.</p>
           <p>The plan took an evening. The work was turning up, week after week, and checking the number. The habit outlasted the race: I ran <span class="num">112.7&nbsp;km</span> in November.</p>
+          <p class="run-link"><a href="https://www.strava.com/athletes/88955383" target="_blank" rel="noopener">Follow my running on Strava</a></p>
         </div>
       </div>
     </div>
@@ -648,10 +656,16 @@ sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
       <h2 class="talk-title" id="talk-title">Weighing an AI idea?</h2>
       <div class="talk-body">
         <p>Bring it to a 30-minute coffee chat. We’ll write its sentence together: the metric, today’s number, the target and the date. If it isn’t ready, you’ll know what belongs on its “not yet” list.</p>
-        <div class="actions">
-          <a class="btn btn-solid js-book" data-label-book="Book a 30-minute coffee chat" data-label-fallback="Ask for a coffee chat on LinkedIn" href="https://calendly.com/alimyataza/coffee-chat" rel="noopener">Book a 30-minute coffee chat</a>
-          <a class="btn btn-line js-email" href="#talk" hidden>Email me</a>
-          <noscript><span>Email: alimyataza at gmail dot com</span></noscript>
+        <div class="talk-actions">
+          <div class="actions">
+            <a class="btn btn-solid js-book" data-label-book="Book a 30-minute coffee chat" data-label-fallback="Ask for a coffee chat on LinkedIn" href="https://calendly.com/alimyataza/coffee-chat" rel="noopener">Book a 30-minute coffee chat</a>
+            <a class="btn btn-line" href="https://www.linkedin.com/in/ali-myataza/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+          </div>
+          <p class="email-line">
+            <span>Prefer email? Write to</span>
+            <a class="js-email" href="#talk">alimyataza at gmail dot com</a>
+            <button type="button" class="tool-btn js-copy-email" hidden>Copy address</button>
+          </p>
         </div>
       </div>
     </div>
@@ -664,7 +678,7 @@ sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
     <div>
       <p>Ali Myataza, Johannesburg.</p>
       <p>The views here are my own.</p>
-      <p><a href="https://www.linkedin.com/in/ali-myataza/" rel="noopener">LinkedIn</a></p>
+      <p class="foot-links"><a href="https://www.linkedin.com/in/ali-myataza/" target="_blank" rel="noopener">LinkedIn</a> <a href="https://www.strava.com/athletes/88955383" target="_blank" rel="noopener">Strava</a></p>
     </div>
     <div>
       <p>Sources</p>
@@ -699,7 +713,22 @@ sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
   var mail = ["alimyataza", "gmail.com"].join("@");
   document.querySelectorAll(".js-email").forEach(function (a) {
     a.href = "mailto:" + mail + "?subject=" + encodeURIComponent("An AI idea I'm weighing");
-    a.hidden = false;
+    a.textContent = mail;
+  });
+  /* Not every visitor has a mail app set up, so offer a one-click copy too */
+  document.querySelectorAll(".js-copy-email").forEach(function (btn) {
+    btn.hidden = false;
+    btn.addEventListener("click", function () {
+      var done = function (msg) {
+        btn.textContent = msg;
+        setTimeout(function () { btn.textContent = "Copy address"; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(mail).then(function () { done("Copied"); }, function () { done("Select the address to copy it"); });
+      } else {
+        done("Select the address to copy it");
+      }
+    });
   });
 
   /* Header border once the page scrolls */
