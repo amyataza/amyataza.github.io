@@ -20,10 +20,9 @@
 <link rel="preload" href="fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-  /* Paste your booking page here, e.g. "https://calendly.com/your-name/20min".
-     While it is empty, every booking button points to LinkedIn instead. */
+  /* Your booking page. Set it to "" and every booking button points to LinkedIn instead. */
   window.SITE = {
-    bookingUrl: "",
+    bookingUrl: "https://calendly.com/alimyataza/coffee-chat",
     linkedinUrl: "https://www.linkedin.com/in/ali-myataza/"
   };
 </script>
@@ -257,12 +256,26 @@ sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
 .tl-what { margin: 0; }
 .tl-lesson { font-family: var(--serif); font-size: var(--step-1); line-height: 1.4; margin: 0; padding-top: 0.25rem; font-variation-settings: "opsz" 20; }
 
-.creds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 3rem; margin-top: 4.5rem; }
+.creds { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem 5rem; margin-top: clamp(4rem, 10vh, 6rem); }
 .creds h3 { font: 600 0.9375rem/1.3 var(--sans); color: var(--graphite); margin-bottom: 1rem; }
 .creds ul { list-style: none; margin: 0; padding: 0; }
 .creds li { padding: 0.7rem 0; border-top: 1px solid var(--rule); line-height: 1.45; }
 .creds li span { display: block; font-size: 0.875rem; color: var(--graphite); }
 .thesis { font-family: var(--serif); font-size: 1.125rem; line-height: 1.45; }
+.build, .certs { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem 5rem; margin-top: clamp(4rem, 10vh, 6rem); }
+.block-head { font-family: var(--serif); font-size: var(--step-3); line-height: 1.12; letter-spacing: -0.015em; }
+.block-intro { margin-top: 1rem; color: var(--graphite); max-width: 26rem; }
+.build h4, .certs h4 { font: 600 0.9375rem/1.3 var(--sans); color: var(--graphite); margin: 0 0 1rem; }
+.build-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; }
+.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tags li { font-family: var(--serif); font-size: var(--step-1); line-height: 1.2; padding: 0.4rem 0.95rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper-raised); }
+.cert-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 3rem; }
+.cert-group-next { margin-top: 2.5rem !important; }
+.cert-list { list-style: none; margin: 0; padding: 0; }
+.cert-list li { padding: 0.8rem 0; border-top: 1px solid var(--rule); }
+.cert-name { display: block; line-height: 1.4; }
+.cert-meta { display: flex; gap: 1rem; align-items: baseline; font-size: 0.875rem; color: var(--graphite); margin-top: 0.25rem; }
+.cert-meta a { color: var(--pen); font-weight: 600; }
 
 /* Running */
 .run-sentence { font-family: var(--serif); font-size: var(--step-3); line-height: 1.75; letter-spacing: -0.015em; max-width: 26em; margin: 3rem 0 0; }
@@ -318,7 +331,7 @@ sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
 /* Responsive */
 @media (max-width: 960px) {
   .nav { display: none; }
-  .split, .notyet, .run-grid, .hero-intro, .talk-body { grid-template-columns: minmax(0, 1fr); }
+  .split, .notyet, .run-grid, .hero-intro, .talk-body, .build, .certs { grid-template-columns: minmax(0, 1fr); }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3rem; }
   .step:nth-child(2)::after { display: none; }
   .tl-item { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
@@ -333,6 +346,7 @@ sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
 }
 @media (max-width: 560px) {
   .wordmark-role { display: none; }
+  .build-lists, .cert-groups { grid-template-columns: minmax(0, 1fr); }
   .steps { grid-template-columns: minmax(0, 1fr); }
   .step::after { display: none; }
   .park, .park tbody, .park tr, .park td { display: block; width: 100%; }
@@ -368,7 +382,7 @@ sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
       <a href="#record">Track record</a>
       <a href="#running">Running</a>
     </nav>
-    <a class="btn btn-solid btn-small js-book" data-label-book="Book 20 minutes" data-label-fallback="Ask for 20 minutes" href="https://www.linkedin.com/in/ali-myataza/" rel="noopener">Ask for 20 minutes</a>
+    <a class="btn btn-solid btn-small js-book" data-label-book="Book a coffee chat" data-label-fallback="Ask for a coffee chat" href="https://calendly.com/alimyataza/coffee-chat" rel="noopener">Book a coffee chat</a>
   </div>
 </header>
 
@@ -392,7 +406,7 @@ sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
       <div class="hero-intro">
         <p>I’m Ali Myataza. I connect business strategy with the technology that delivers it, so a good AI idea makes it from the boardroom to the codebase and comes back with a number.</p>
         <div class="actions">
-          <a class="btn btn-solid js-book" data-label-book="Book 20 minutes" data-label-fallback="Ask for 20 minutes on LinkedIn" href="https://www.linkedin.com/in/ali-myataza/" rel="noopener">Ask for 20 minutes on LinkedIn</a>
+          <a class="btn btn-solid js-book" data-label-book="Book a 30-minute coffee chat" data-label-fallback="Ask for a coffee chat on LinkedIn" href="https://calendly.com/alimyataza/coffee-chat" rel="noopener">Book a 30-minute coffee chat</a>
           <a class="btn btn-line" href="#approach">See how I work</a>
         </div>
       </div>
@@ -507,6 +521,33 @@ sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
         </li>
       </ol>
 
+      <div class="build">
+        <div>
+          <h3 class="block-head">How I build</h3>
+          <p class="block-intro">I work as an agentic engineer. I direct AI coding agents in any stack, and I build agents that take on the work itself.</p>
+        </div>
+        <div class="build-lists">
+          <div>
+            <h4>Coding agents</h4>
+            <ul class="tags">
+              <li>Kiro</li>
+              <li>GitHub Copilot</li>
+              <li>Codex</li>
+              <li>Claude Code</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Agent frameworks and automation</h4>
+            <ul class="tags">
+              <li>CrewAI</li>
+              <li>LangGraph</li>
+              <li>OpenAI Agents SDK</li>
+              <li>n8n</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
       <div class="creds">
         <div>
           <h3>Study</h3>
@@ -520,17 +561,41 @@ sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
           <h3>MBA dissertation</h3>
           <p class="thesis">Strategic Adoption of Artificial Intelligence for Sustainable Competitive Advantage in Global Capital Markets</p>
         </div>
+      </div>
+
+      <div class="certs">
         <div>
-          <h3>Certifications</h3>
-          <ul>
-            <li>AWS Certified Machine Learning Engineer, Associate<span>Amazon Web Services, 2025</span></li>
-            <li>AWS Certified Solutions Architect<span>Amazon Web Services</span></li>
-            <li>AI for Finance Specialization<span>Corporate Finance Institute, 2025</span></li>
-            <li>AI Product Management<span>O’Reilly, 2025</span></li>
-          </ul>
+          <h3 class="block-head">Certifications</h3>
+          <p class="block-intro">Each one links to the issuer’s own record, so you can check it.</p>
+        </div>
+        <div class="cert-groups">
+          <div>
+            <h4>Amazon Web Services</h4>
+            <ul class="cert-list">
+              <li><span class="cert-name">AWS Certified Machine Learning Engineer – Associate</span><span class="cert-meta"><span>2025</span><a href="https://www.credly.com/badges/ad2f39ed-32ca-41ec-8147-91c9778f1d9b" target="_blank" rel="noopener">Verify<span class="sr-only"> AWS Certified Machine Learning Engineer – Associate on Credly</span></a></span></li>
+              <li><span class="cert-name">AWS Certified AI Practitioner</span><span class="cert-meta"><span>2024, early adopter</span><a href="https://www.credly.com/badges/6026353e-26f9-47b4-8345-897ccf19a50f" target="_blank" rel="noopener">Verify<span class="sr-only"> AWS Certified AI Practitioner on Credly</span></a></span></li>
+              <li><span class="cert-name">AWS Certified Cloud Practitioner</span><span class="cert-meta"><span>2023</span><a href="https://www.credly.com/badges/b4539974-7648-492d-a3ce-c789c6a8c8fd" target="_blank" rel="noopener">Verify<span class="sr-only"> AWS Certified Cloud Practitioner on Credly</span></a></span></li>
+            </ul>
+            <h4 class="cert-group-next">Product management</h4>
+            <ul class="cert-list">
+              <li><span class="cert-name">Product Management: An Introduction</span><span class="cert-meta"><span>IBM, 2026</span><a href="https://www.coursera.org/account/accomplishments/verify/P5IK13K1FUHO" target="_blank" rel="noopener">Verify<span class="sr-only"> Product Management: An Introduction on Coursera</span></a></span></li>
+              <li><span class="cert-name">AI Product Management</span><span class="cert-meta"><span>O’Reilly, 2025</span><a href="https://www.credly.com/badges/28759ac0-b5e2-4e88-8ec4-465cbc12a89b" target="_blank" rel="noopener">Verify<span class="sr-only"> AI Product Management on Credly</span></a></span></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Corporate Finance Institute</h4>
+            <ul class="cert-list">
+              <li><span class="cert-name">AI for Finance Specialization</span><span class="cert-meta"><span>2025</span><a href="https://credentials.corporatefinanceinstitute.com/cadd5e53-bba0-4478-a27e-784fa5a7bafd" target="_blank" rel="noopener">Verify<span class="sr-only"> AI for Finance Specialization with CFI</span></a></span></li>
+              <li><span class="cert-name">Leveraging Generative AI for Risk Assessment</span><span class="cert-meta"><span>2025</span><a href="https://credentials.corporatefinanceinstitute.com/bc98972f-e07e-46c6-8463-f650443b33bd" target="_blank" rel="noopener">Verify<span class="sr-only"> Leveraging Generative AI for Risk Assessment with CFI</span></a></span></li>
+              <li><span class="cert-name">AI-Powered Scenario Analysis</span><span class="cert-meta"><span>2025</span><a href="https://credentials.corporatefinanceinstitute.com/0592c5f9-3c9a-4ed1-8f81-bb9fdfea497b" target="_blank" rel="noopener">Verify<span class="sr-only"> AI-Powered Scenario Analysis with CFI</span></a></span></li>
+              <li><span class="cert-name">AI-Enhanced Financial Analysis</span><span class="cert-meta"><span>2025</span><a href="https://credentials.corporatefinanceinstitute.com/e262c74a-62d9-4f40-8849-abb9fa038045" target="_blank" rel="noopener">Verify<span class="sr-only"> AI-Enhanced Financial Analysis with CFI</span></a></span></li>
+              <li><span class="cert-name">Advanced Prompting for Financial Statement Analysis</span><span class="cert-meta"><span>2025</span><a href="https://credentials.corporatefinanceinstitute.com/b8dcbecb-560a-4cdf-9f25-c226279301c0" target="_blank" rel="noopener">Verify<span class="sr-only"> Advanced Prompting for Financial Statement Analysis with CFI</span></a></span></li>
+              <li><span class="cert-name">Foundations of Machine Learning and Deep Learning for Finance</span><span class="cert-meta"><span>2025</span><a href="https://credentials.corporatefinanceinstitute.com/5da777f5-588c-4136-af22-f7286e46998c" target="_blank" rel="noopener">Verify<span class="sr-only"> Foundations of Machine Learning and Deep Learning for Finance with CFI</span></a></span></li>
+              <li><span class="cert-name">Introduction to AI in Finance</span><span class="cert-meta"><span>2025</span><a href="https://credentials.corporatefinanceinstitute.com/9d3708eb-09ca-4f6b-8652-4b3c3d9c7d45" target="_blank" rel="noopener">Verify<span class="sr-only"> Introduction to AI in Finance with CFI</span></a></span></li>
+            </ul>
+          </div>
         </div>
       </div>
-      <p class="steps-note">I build with Python, FastAPI, Java, Spring Boot, Angular, Kafka, Docker, Kubernetes and AWS.</p>
     </div>
   </section>
 
@@ -582,9 +647,9 @@ sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
     <div class="wrap">
       <h2 class="talk-title" id="talk-title">Weighing an AI idea?</h2>
       <div class="talk-body">
-        <p>Bring it to a 20-minute conversation. We’ll write its sentence together: the metric, today’s number, the target and the date. If it isn’t ready, you’ll know what belongs on its “not yet” list.</p>
+        <p>Bring it to a 30-minute coffee chat. We’ll write its sentence together: the metric, today’s number, the target and the date. If it isn’t ready, you’ll know what belongs on its “not yet” list.</p>
         <div class="actions">
-          <a class="btn btn-solid js-book" data-label-book="Book 20 minutes" data-label-fallback="Ask for 20 minutes on LinkedIn" href="https://www.linkedin.com/in/ali-myataza/" rel="noopener">Ask for 20 minutes on LinkedIn</a>
+          <a class="btn btn-solid js-book" data-label-book="Book a 30-minute coffee chat" data-label-fallback="Ask for a coffee chat on LinkedIn" href="https://calendly.com/alimyataza/coffee-chat" rel="noopener">Book a 30-minute coffee chat</a>
           <a class="btn btn-line js-email" href="#talk" hidden>Email me</a>
           <noscript><span>Email: alimyataza at gmail dot com</span></noscript>
         </div>
