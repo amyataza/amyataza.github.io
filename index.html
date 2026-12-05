@@ -308,6 +308,29 @@ sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
 .chart-note { font-size: 0.875rem; color: var(--graphite); margin-top: 1rem; }
 .run-prose p { font-size: var(--step-1); line-height: 1.5; }
 
+/* Projects */
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 2.5rem; margin-top: 3.5rem; }
+.project { display: flex; flex-direction: column; padding-top: 1.5rem; border-top: 1.5px solid var(--ink); }
+.project-kicker { font: 600 0.8125rem/1.3 var(--sans); color: var(--graphite); letter-spacing: 0.02em; margin: 0 0 0.9rem; }
+.project-title { font-family: var(--serif); font-size: var(--step-3); line-height: 1.12; letter-spacing: -0.015em; }
+.project-what { margin: 1rem 0 0; max-width: var(--measure); }
+.project-sentence { font-family: var(--serif); font-size: var(--step-1); line-height: 1.45; margin: 1.5rem 0 0; max-width: var(--measure); font-variation-settings: "opsz" 20; }
+.project-sentence .num { color: var(--pen); }
+.project-note { margin: 1rem 0 0; color: var(--graphite); font-size: 0.9375rem; max-width: var(--measure); }
+.project .tags { margin-top: 1.5rem; }
+.project .tags li { font-size: 1rem; padding: 0.3rem 0.8rem; }
+.project-links { margin-top: auto; padding-top: 2rem; }
+.project-links .actions { margin-bottom: 0.9rem; }
+.project-fine { margin: 0; font-size: 0.8125rem; color: var(--graphite); max-width: var(--measure); }
+/* One project on its own reads as a feature; with two or three it becomes a card in the grid. */
+.project:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 5rem; align-items: start; }
+.project:only-child > * { grid-column: 2; }
+.project:only-child > .project-head { grid-column: 1; grid-row: 1 / span 4; }
+@media (max-width: 960px) {
+  .projects { grid-template-columns: minmax(0, 1fr); }
+  .project:only-child { display: flex; }
+}
+
 /* Talk */
 .talk { padding: clamp(5rem, 14vh, 9rem) 0; border-top: 1px solid var(--rule); }
 .talk-title { font-family: var(--serif); font-size: var(--step-5); line-height: 1.02; letter-spacing: -0.025em; max-width: 12ch; }
@@ -387,6 +410,7 @@ sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
     <nav class="nav" aria-label="Sections">
       <a href="#approach">Approach</a>
       <a href="#record">Track record</a>
+      <a href="#projects">Projects</a>
       <a href="#running">Running</a>
     </nav>
     <a class="btn btn-solid btn-small js-book" data-label-book="Book a coffee chat" data-label-fallback="Ask for a coffee chat" href="https://calendly.com/alimyataza/coffee-chat" rel="noopener">Book a coffee chat</a>
@@ -602,6 +626,49 @@ sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
             </ul>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="split">
+        <h2 class="section-head" id="projects-title">Built to show a number.</h2>
+        <p class="lede prose">Each project starts with its sentence: what should move, from what, to what. Then it shows whether it did, including where it didn’t.</p>
+      </div>
+
+      <div class="projects">
+
+        <article class="project" aria-labelledby="project-fsb">
+          <div class="project-head">
+            <p class="project-kicker">Project 1 · Unofficial</p>
+            <h3 class="project-title" id="project-fsb">Ask the FSB’s AI report</h3>
+          </div>
+          <p class="project-what">The Financial Stability Board’s 75-page report on responsible AI in finance, turned into a chatbot. Ask a question and get a short answer, the exact passages and a link to the page they came from. Ask something the report doesn’t cover and it says so.</p>
+          <p class="project-sentence">We will know this worked if the right page in the top five results moves from <span class="num">95%</span> with vector search to <span class="num">100%</span> with vector plus keyword search, on <span class="num">40</span> questions I wrote and checked against the report.</p>
+          <p class="project-note">Sending the whole report to the same model was about as accurate. Retrieval wins on what you can check: <span class="num">40</span> of <span class="num">50</span> answers named a page, against <span class="num">17</span> of <span class="num">50</span>, with <span class="num">34</span> times fewer input tokens. The question set is small and a model graded the answers, so read the scores as indicative.</p>
+          <ul class="tags" aria-label="Built with">
+            <li>Python</li>
+            <li>FastAPI</li>
+            <li>Qdrant</li>
+            <li>FastEmbed</li>
+            <li>OpenRouter</li>
+            <li>Render</li>
+          </ul>
+          <div class="project-links">
+            <div class="actions">
+              <a class="btn btn-solid btn-small" href="https://fsb-ai-assistant.onrender.com" target="_blank" rel="noopener">Try the live demo<span class="sr-only"> of the FSB report assistant</span></a>
+              <a class="btn btn-line btn-small" href="https://github.com/amyataza/fsb-ai-assistant" target="_blank" rel="noopener">Read the source<span class="sr-only"> of the FSB report assistant on GitHub</span></a>
+            </div>
+            <p class="project-fine">The demo runs on a free server, so the first load can take about a minute. An unofficial, non-commercial project, not affiliated with or endorsed by the FSB. Please don’t enter personal or confidential data.</p>
+          </div>
+        </article>
+
+        <!-- Projects 2 and 3: copy the whole <article class="project"> above, paste it here, and edit the text.
+             With two or three projects the grid turns each one into a card side by side; no CSS changes needed.
+             Keep the order: kicker ("Project 2"), title, what it does, its sentence, what held up and what didn't,
+             tags, links. -->
+
       </div>
     </div>
   </section>
