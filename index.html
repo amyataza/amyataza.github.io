@@ -687,6 +687,32 @@ sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
           </div>
         </article>
 
+        <article class="project" aria-labelledby="project-credit">
+          <div class="project-head">
+            <p class="project-kicker">Project 3</p>
+            <h3 class="project-title" id="project-credit">Does a neural network beat gradient boosting on credit-card default?</h3>
+          </div>
+          <p class="project-what">Give it six months of a card account’s repayment history and it returns a calibrated chance of default, a band (lower risk, refer to a person, higher risk) and what is driving the score. It rejects inputs that make no sense. Built from raw public data, through an audit, a frozen split, a group check and a drift check.</p>
+          <p class="project-sentence">We would know the neural network was worth building if its held-out ROC-AUC rose clearly above gradient boosting’s <span class="num">0.787</span>, on <span class="num">5,993</span> accounts the models never saw. It reached <span class="num">0.785</span>.</p>
+          <p class="project-note">That is a tie: the gap is inside the noise (95% interval <span class="num">−0.002</span> to <span class="num">+0.007</span>), and both beat logistic regression (<span class="num">0.778</span>). So the demo serves the simpler model. The data is one issuer in 2005, the split is random, the test set was scored once, and the costs behind the bands are hypothetical.</p>
+          <ul class="tags" aria-label="Built with">
+            <li>Python</li>
+            <li>PyTorch</li>
+            <li>scikit-learn</li>
+            <li>ONNX</li>
+            <li>FastAPI</li>
+            <li>Docker</li>
+            <li>Render</li>
+          </ul>
+          <div class="project-links">
+            <div class="actions">
+              <a class="btn btn-solid btn-small" href="https://credit-default-model-2ltq.onrender.com/" target="_blank" rel="noopener">Try the live demo<span class="sr-only"> of the credit-default scorer</span></a>
+              <a class="btn btn-line btn-small" href="https://github.com/amyataza/credit-default-model" target="_blank" rel="noopener">Read the source<span class="sr-only"> of the credit-default scorer on GitHub</span></a>
+            </div>
+            <p class="project-fine">The demo runs on a free server, so the first load can take about a minute. A method demonstration on the public UCI “Default of Credit Card Clients” data (Taiwan, 2005; CC BY 4.0), not a lending tool. Please don’t enter real customer data.</p>
+          </div>
+        </article>
+
         <!-- Projects 2 and 3: copy the whole <article class="project"> above, paste it here, and edit the text.
              With two or three projects the grid turns each one into a card side by side; no CSS changes needed.
              Keep the order: kicker ("Project 2"), title, what it does, its sentence, what held up and what didn't,
