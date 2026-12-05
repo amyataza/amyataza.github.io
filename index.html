@@ -664,6 +664,29 @@ sup a { text-decoration: none; color: var(--pen); padding: 0 0.1em; }
           </div>
         </article>
 
+        <article class="project" aria-labelledby="project-assessor">
+          <div class="project-head">
+            <p class="project-kicker">Project 2 · Unofficial</p>
+            <h3 class="project-title" id="project-assessor">Does a crew of AI agents beat one good prompt?</h3>
+          </div>
+          <p class="project-what">Describe an AI use case in plain words and a four-agent crew checks it against the FSB’s 12 sound practices. You get a one-page brief with an exact quote and page for every claim. If confidence is low or a gap is named, it holds the brief for a person.</p>
+          <p class="project-sentence">We would know the crew was worth building if the share of core practices it finds moved from <span class="num">0.939</span> with a single prompt to clearly higher, on <span class="num">25</span> use cases I wrote. It reached <span class="num">0.942</span>.</p>
+          <p class="project-note">That is a tie, at about <span class="num">5</span> times the cost (<span class="num">$0.0041</span> against <span class="num">$0.0008</span>) and <span class="num">4</span> times the time. The first version lost badly, finding <span class="num">0.49</span>, and is kept in the repo. One run, and a rubric I drafted with Claude, so read the scores as indicative. The useful result is knowing this before building the complicated version.</p>
+          <ul class="tags" aria-label="Built with">
+            <li>Python</li>
+            <li>CrewAI</li>
+            <li>Pydantic</li>
+            <li>OpenRouter</li>
+            <li>DeepSeek</li>
+          </ul>
+          <div class="project-links">
+            <div class="actions">
+              <a class="btn btn-solid btn-small" href="https://github.com/amyataza/fsb-ai-assessor" target="_blank" rel="noopener">Read the source<span class="sr-only"> of the AI use-case assessment crew on GitHub</span></a>
+            </div>
+            <p class="project-fine">No live demo: one assessment makes about seven model calls, so it ships as code, saved results and a payback calculator. An unofficial, non-commercial project, not affiliated with or endorsed by the FSB.</p>
+          </div>
+        </article>
+
         <!-- Projects 2 and 3: copy the whole <article class="project"> above, paste it here, and edit the text.
              With two or three projects the grid turns each one into a card side by side; no CSS changes needed.
              Keep the order: kicker ("Project 2"), title, what it does, its sentence, what held up and what didn't,
